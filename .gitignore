@@ -1,0 +1,6 @@
+# 実名入りのデータはコミットしない
+private/
+*.csv
+!scripts/sample/*.sample.csv
+
+.DS_Store

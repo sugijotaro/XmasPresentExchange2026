@@ -1,0 +1,343 @@
+/* セントラルプレゼント交換2026 用の追加スタイル（index.css は元ページのものをそのまま使う） */
+
+html {
+  background-color: hsl(358 100% 23%); /* 柱の外の地（元ページの舞台の地 #730003）。body に塗ると柱の外の飾り（z-index:-1）が隠れる */
+}
+body {
+  margin: 0;
+}
+body {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+#reward-app img {
+  max-width: none;
+}
+/* 元ページはサイト共通ヘッダーの下（152px）から星を敷く。ヘッダーを外したので上から敷く */
+#reward-app {
+  --pc-stars-top: 0px;
+}
+
+/* ---- キービジュアル ---- */
+#reward-app .kv-store,
+#reward-app .kv-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: var(--text-white);
+  font-family: "Poppins", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+#reward-app .kv-store {
+  top: 2.2%;
+  font-size: calc(13 * var(--page-u));
+  letter-spacing: 0.22em;
+}
+#reward-app .kv-caption {
+  top: 35.6%;
+  font-size: calc(15 * var(--page-u));
+  letter-spacing: 0.04em;
+  text-shadow: 0 calc(1 * var(--page-u)) calc(4 * var(--page-u)) hsl(0 0% 0% / 0.45);
+}
+
+/* ---- ごあいさつ ---- */
+#reward-app .welcome-em {
+  color: var(--top-gold);
+  font-size: calc(20 * var(--page-u));
+  font-weight: 900;
+}
+
+/* ---- 企画概要（元ページの「特典詳細」の枠を流用） ---- */
+#reward-app .prize-detail .prize-detail-group-title {
+  height: auto;
+  min-height: calc(65 * var(--page-u));
+  padding-bottom: calc(6 * var(--page-u));
+}
+#reward-app .prize-detail .bingo-prize-name {
+  line-height: 1.4;
+}
+#reward-app .central-link {
+  color: var(--top-gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#reward-app .central-message {
+  margin: calc(28 * var(--page-u)) auto 0;
+  font-size: calc(15 * var(--page-u));
+  font-weight: 700;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ---- 誰に渡す？ ---- */
+#reward-app .entry {
+  padding-top: calc(36 * var(--page-u));
+}
+#reward-app .central-entry-title {
+  margin-bottom: calc(14 * var(--page-u));
+}
+#reward-app .central-entry-lead {
+  font-size: calc(15 * var(--page-u));
+  font-weight: 700;
+  line-height: 1.8;
+  text-align: center;
+}
+#reward-app .entry-preview {
+  margin-top: calc(-6 * var(--page-u));
+  margin-bottom: calc(10 * var(--page-u));
+}
+#reward-app .central-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(14 * var(--page-u));
+  padding: 0 calc(16 * var(--page-u));
+}
+#reward-app .central-form-label {
+  color: var(--top-gold);
+  font-size: calc(14 * var(--page-u));
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+#reward-app .central-form-input {
+  width: calc(300 * var(--page-u));
+  max-width: 87.18%;
+  margin-top: calc(-6 * var(--page-u));
+  padding: calc(14 * var(--page-u)) calc(16 * var(--page-u));
+  border: calc(3 * var(--page-u)) solid var(--board-gold-deep);
+  border-radius: calc(12 * var(--page-u));
+  background: var(--white);
+  color: var(--board-ink);
+  font-family: inherit;
+  font-size: max(16px, calc(22 * var(--page-u))); /* 16px未満だとiOSが拡大する */
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  outline: none;
+}
+#reward-app .central-form-input::placeholder {
+  color: hsl(0 0% 0% / 0.3);
+  letter-spacing: 0.04em;
+}
+#reward-app .central-form-input:focus-visible {
+  box-shadow: 0 0 0 calc(4 * var(--page-u)) hsl(38 60% 56% / 0.45);
+}
+#reward-app .central-form .spin-button {
+  margin-top: calc(4 * var(--page-u));
+  color: var(--board-ink);
+}
+#reward-app .central-form .spin-button:not(:disabled):active {
+  transform: translateY(calc(2 * var(--page-u)));
+  box-shadow: 0 calc(2 * var(--page-u)) calc(2 * var(--page-u)) hsl(0 0% 0% / 0.5);
+}
+
+/* 結果エリア */
+#reward-app .central-result {
+  position: relative;
+  width: calc(340 * var(--page-u));
+  max-width: 87.18%;
+  margin: calc(24 * var(--page-u)) auto 0;
+  overflow: hidden;
+  border: calc(3 * var(--page-u)) solid var(--board-gold-deep);
+  border-radius: calc(16 * var(--page-u));
+  background:
+    radial-gradient(ellipse at 50% 0%, hsl(358 80% 36%) 0%, hsl(358 100% 23%) 70%);
+  box-shadow: 0 calc(4 * var(--page-u)) calc(10 * var(--page-u)) hsl(0 0% 0% / 0.35);
+  text-align: center;
+}
+#reward-app .central-result[data-state="idle"] {
+  display: none;
+}
+#reward-app .central-result-drawing {
+  display: none;
+  padding: calc(18 * var(--page-u)) 0 calc(16 * var(--page-u));
+}
+#reward-app .central-result[data-state="drawing"] .central-result-drawing {
+  display: block;
+}
+#reward-app .central-result[data-state="drawing"] .central-result-body {
+  display: none;
+}
+/* 元ページのビンゴ演出の「マシーンを回すベアリスタ」のコマ送りをそのまま回す */
+#reward-app .central-result-machine {
+  display: block;
+  width: calc(260 * var(--page-u));
+  width: round(calc(260 * var(--page-u)), 1px);
+  max-width: 100%;
+  aspect-ratio: 780 / 460;
+  margin: 0 auto;
+  background: url("../images/stage-machine-spin.webp") 0 0 / 900% 100% no-repeat;
+  animation: direction-spin calc(18 * var(--frame, calc(1s / 18))) steps(9) infinite;
+}
+#reward-app .central-result-drawing-text {
+  margin-top: calc(6 * var(--page-u));
+  color: var(--top-gold);
+  font-size: calc(18 * var(--page-u));
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  animation: central-blink 0.8s steps(2, jump-none) infinite;
+}
+@keyframes central-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+#reward-app .central-result-body {
+  position: relative;
+  padding: calc(24 * var(--page-u)) calc(16 * var(--page-u));
+}
+#reward-app .central-result-message {
+  font-size: calc(16 * var(--page-u));
+  font-weight: 700;
+  line-height: 1.7;
+}
+#reward-app .central-result-lead {
+  position: relative;
+  font-size: calc(15 * var(--page-u));
+  font-weight: 700;
+}
+/* 当たりの名前はビンゴの玉のように出す */
+#reward-app .central-result-ball {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(190 * var(--page-u));
+  height: calc(190 * var(--page-u));
+  margin: calc(16 * var(--page-u)) auto calc(12 * var(--page-u));
+  padding: calc(16 * var(--page-u));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, hsl(0 0% 100%) 0%, hsl(45 60% 94%) 45%, hsl(40 45% 78%) 100%);
+  box-shadow:
+    inset 0 0 0 calc(8 * var(--page-u)) var(--board-gold-deep),
+    0 calc(6 * var(--page-u)) calc(14 * var(--page-u)) hsl(0 0% 0% / 0.4);
+  color: var(--board-ink);
+  animation: central-ball-pop 700ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+#reward-app .central-result-name {
+  font-size: calc(26 * var(--page-u));
+  font-weight: 900;
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#reward-app .central-result-san {
+  margin-top: calc(4 * var(--page-u));
+  font-size: calc(15 * var(--page-u));
+  font-weight: 700;
+}
+#reward-app .central-result-foot {
+  position: relative;
+  color: var(--top-gold);
+  font-size: calc(13 * var(--page-u));
+  font-weight: 700;
+}
+@keyframes central-ball-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#reward-app .central-firework {
+  position: absolute;
+  width: calc(70 * var(--page-u));
+  height: calc(70 * var(--page-u));
+  background: center / contain no-repeat;
+  opacity: 0;
+  animation: central-firework 1.6s ease-out both;
+}
+#reward-app .central-firework-1 { top: 6%; left: 4%; animation-delay: 0.2s; }
+#reward-app .central-firework-2 { top: 10%; right: 3%; animation-delay: 0.45s; }
+#reward-app .central-firework-3 { top: 55%; left: 0; animation-delay: 0.7s; }
+#reward-app .central-firework-4 { top: 60%; right: 2%; animation-delay: 0.9s; }
+#reward-app .central-firework-5 { top: 30%; left: 40%; animation-delay: 1.1s; }
+@keyframes central-firework {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+#reward-app .central-secret {
+  width: calc(320 * var(--page-u));
+  max-width: 87.18%;
+  margin-top: calc(32 * var(--page-u));
+  font-size: calc(14 * var(--page-u));
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+#reward-app .central-notes {
+  width: calc(320 * var(--page-u));
+  max-width: 87.18%;
+  margin: calc(8 * var(--page-u)) auto 0;
+  font-size: calc(12 * var(--page-u));
+  line-height: 1.6;
+}
+#reward-app .central-notes li {
+  display: flex;
+}
+#reward-app .central-notes li + li {
+  margin-top: calc(4 * var(--page-u));
+}
+#reward-app .central-notes-mark {
+  flex: none;
+  width: calc(15 * var(--page-u));
+}
+
+#reward-app .central-message-lead {
+  margin: 0 auto calc(20 * var(--page-u));
+}
+
+/* ---- 記念撮影（元ページの「参加方法」の枠を流用） ---- */
+#reward-app .howto-steps {
+  margin: 0;
+  padding-right: 0;
+  padding-left: 0;
+  list-style: none;
+}
+#reward-app .howto-step-text {
+  text-align: center;
+}
+#reward-app .central-album {
+  color: var(--stage-backdrop, hsl(358 100% 23%));
+  font-weight: 900;
+}
+
+/* ---- フッター ---- */
+#reward-app .central-footer {
+  margin-top: calc(40 * var(--page-u));
+  font-size: calc(13 * var(--page-u));
+  font-weight: 700;
+  text-align: center;
+}
+#reward-app .central-footer-small {
+  margin-top: calc(4 * var(--page-u));
+  color: hsl(0 0% 100% / 0.7);
+  font-size: calc(11 * var(--page-u));
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #reward-app .central-result-ball,
+  #reward-app .central-firework,
+  #reward-app .central-result-drawing-text {
+    animation: none;
+    opacity: 1;
+  }
+}
