@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="467" height="55" viewBox="0 0 467 55" fill="none">
+  <mask id="prize-detail-ceiling-guest-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="467" height="55">
+    <rect width="467" height="55" fill="#fff"/>
+    <ellipse cx="233.5" cy="65" rx="233.5" ry="40" fill="#000"/>
+  </mask>
+  <g mask="url(#prize-detail-ceiling-guest-mask)">
+    <ellipse cx="233.5" cy="40" rx="233.5" ry="40" fill="#9d6205"/>
+    <ellipse cx="233.5" cy="45" rx="233.5" ry="40" fill="#e1a03c"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+/* コンテンツ領域のリセット。 */
+
+#reward-app,
+#reward-app *,
+#reward-app *::before,
+#reward-app *::after {
+  box-sizing: border-box;
+}
+
+#reward-app h1,
+#reward-app h2,
+#reward-app h3,
+#reward-app h4,
+#reward-app h5,
+#reward-app h6 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+#reward-app p,
+#reward-app ul,
+#reward-app li {
+  margin: 0;
+  font-size: inherit;
+}
+#reward-app ul {
+  padding: 0;
+  list-style: none;
+}
+#reward-app button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* [hidden] を2回書いて詳細度を上げ、ページ側の display 指定に負けないようにしている */
+#reward-app [hidden][hidden] {
+  display: none;
+}
