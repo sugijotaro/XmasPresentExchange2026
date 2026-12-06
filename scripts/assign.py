@@ -13,7 +13,7 @@
   去年と同じ組はそれでも使わない（どうしても無理な場合はエラーにする）。
 
 使い方
-  python3 scripts/assign.py members.csv [--last-year last_year.csv] [--out private/assignments.json] [--seed 2026]
+  python3 scripts/assign.py data/members.csv [--last-year data/last_year.csv] [--out private/assignments.json] [--seed 2026]
 
 標準ライブラリだけで動く。実名入りの出力は既定で private/（.gitignore 済み）に書く。
 """

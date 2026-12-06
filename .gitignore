@@ -1,6 +1,11 @@
 # 実名入りのデータはコミットしない
+# - メンバー一覧と去年の組み合わせ（ひな形 data/*.example.csv だけコミットする）
+data/members.csv
+data/last_year.csv
+# - 振り分け結果（本番の対応表・確認用一覧）
 private/
+# - 念のため、ひな形以外の CSV はすべて除外
 *.csv
-!scripts/sample/*.sample.csv
+!data/*.example.csv
 
 .DS_Store
