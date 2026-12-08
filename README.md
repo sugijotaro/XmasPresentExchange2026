@@ -16,67 +16,73 @@ assets/css/central.css      このサイト用の追加CSS
 assets/js/central.js        相手の表示と抽選演出
 assets/images/              画像（看板・OGP・favicon は今年用に作り直したもの）
 data/assignments.json       対応表（リポジトリにあるのはダミー）
-data/members.example.csv    メンバー一覧のひな形（ダミー）
-data/last_year.example.csv  去年の組み合わせのひな形（ダミー）
-scripts/assign.py           振り分けスクリプト
+scripts/sheet/Code.gs       管理表（Google スプレッドシート）で振り分ける Apps Script
+scripts/assign.py           予備: CSV から振り分ける Python スクリプト
+data/members.example.csv    予備: メンバー一覧 CSV のひな形（ダミー）
+data/last_year.example.csv  予備: 去年の組み合わせ CSV のひな形（ダミー）
 ```
 
 ## 名前データの扱い
 
-**実名はこのリポジトリにコミットしません。** リポジトリの `data/assignments.json` はダミー（ID `100001`〜`100008`）です。GitHub Pages は使わず、本番はオーナーが用意する別のサーバーで公開し、そのときに本番の対応表を差し込みます。
+**実名はこのリポジトリにコミットしません。** メンバー一覧はオーナーの Google ドライブにある管理表（スプレッドシート）だけで管理し、振り分けもその中で行います。リポジトリの `data/assignments.json` はダミー（ID `100001`〜`100008`）です。GitHub Pages は使わず、本番はオーナーが用意する別のサーバーで公開し、そのときに本番の対応表を差し込みます。
 
 `.gitignore` で次を除外しています（`git status` に出てこなければ OK）。
 
 - `data/members.csv`・`data/last_year.csv`（本物の CSV）
-- `private/`（振り分け結果＝本番の対応表と確認用一覧）
+- `private/`（ダウンロードした本番の対応表などはここに置く）
 - ひな形 `data/*.example.csv` 以外のすべての `*.csv`
 
-## 本番の手順（CSV → 振り分け → 配置）
+## 本番の手順（管理表 → 振り分け → 配置）
 
-Python 3（標準ライブラリのみ）で動きます。
+学生だけの輪と学生以外の輪の、2つの輪で交換します。
 
-### 1. CSV を置く
+### 1. 管理表に入力する
 
-ひな形をコピーして、中身を本物に書き換えます（UTF-8。Excel なら「CSV UTF-8」で保存）。
+オーナーの Google ドライブにある「セントラルプレゼント交換2026 管理表」を開きます。
 
-```sh
-cp data/members.example.csv   data/members.csv
-cp data/last_year.example.csv data/last_year.csv   # 去年の組み合わせがなければ不要
-```
+- **メンバー** シート: 1人1行で入力します。
 
-`data/members.csv`
+  | 列 | 内容 |
+  | --- | --- |
+  | パートナーID | サイトで本人が入力するID（数字のみ）。わからない人は `900001` のような仮のIDを入れて本人に伝える |
+  | 名前 | 表示する名前（「さん」は付けない） |
+  | 輪 | `学生` / `学生以外` |
+  | 朝・昼・夜 | よく入る時間帯にチェック（目安: 朝=開店〜11時、昼=11〜17時、夜=17時〜閉店） |
+  | 不参加 | チェックすると振り分けから外れる（普通は空のまま） |
+  | メモ | 自由メモ（振り分けには使わない） |
+  | チェック | 自動で入力の不備を表示（すべて `OK` か `不参加` になればよい） |
 
-| 列 | 内容 |
-| --- | --- |
-| `partner_id` | パートナーID |
-| `name` | 表示する名前（「さん」は付けない） |
-| `shift` | よく入る時間帯。`朝` `昼` `夜` から当てはまるものを `\|` 区切りで（目安: 朝=開店〜11時、昼=11〜17時、夜=17時〜閉店） |
+- **去年の組み合わせ** シート（任意）: 去年の 渡した人ID → もらった人ID。この組は今年は使いません。
+- **使い方** シート: 輪ごとの人数と入力の不備の数が出ます。
 
-`data/last_year.csv`（任意）: `giver_id,receiver_id` = 去年渡した人とその相手のパートナーID
+### 2. 振り分ける
 
-### 2. 振り分けと対応表を作る
+初回だけ、管理表の「拡張機能 → Apps Script」を開き、`scripts/sheet/Code.gs` の中身を貼り付けて保存します。管理表を開き直すとメニューに「🎁 プレゼント交換」が出ます（初回の実行時に Google の承認画面が出るので許可します）。
 
-```sh
-python3 scripts/assign.py data/members.csv --last-year data/last_year.csv
-```
-
-- `private/assignments.json` … 本番の対応表（サーバーに置くのはこれ）
-- `private/assignments_check.csv` … 確認用の一覧（誰→誰、時間帯が重なるか）。サーバーには置かない
-
-`--seed 2026` のように種を指定すると同じ結果を再現できます。去年の CSV がなければ `--last-year` ごと省きます。
+1. 「🎁 プレゼント交換 → 振り分けを実行」
+2. 「振り分け結果」シートで確認する（黄色い行は時間帯が重ならない組）
+3. 「🎁 プレゼント交換 → assignments.json をダウンロード」で対応表を保存する
 
 振り分けのルール:
 
+- 輪（学生 / 学生以外）ごとに振り分け、輪をまたいでは渡さない
 - 自分には当たらない。全員がちょうど1回渡して1回もらう
-- 全員が1つの輪でつながる（2人だけで渡し合う組はできない）
+- 各輪は1つの輪でつながる（2人だけで渡し合う組はできない）。なので各輪3人以上必要
 - 渡す相手はシフトの時間帯（朝・昼・夜）が1つ以上重なる人
 - 去年と同じ「渡す→もらう」の組は使わない
-- 全部を満たす輪が作れないときは、時間帯が重ならない組を最小限だけ許し、その組を表示する
+- 全部を満たせないときは、時間帯が重ならない組を最小限だけ許す
 
-ひな形のまま試すこともできます:
+振り分けは実行するたびに変わります。相手を発表したあとはやり直さないでください。
+
+### （予備）CSV から振り分ける
+
+管理表を使えないとき用です。Python 3（標準ライブラリのみ）で動きますが、**輪は1つだけ**です（学生・学生以外を分けるなら CSV を2つに分けて別々に実行し、出てきた JSON を1つにまとめます）。
 
 ```sh
-python3 scripts/assign.py data/members.example.csv --last-year data/last_year.example.csv --out private/sample.json
+cp data/members.example.csv data/members.csv          # 列: partner_id,name,shift（shift は 朝|昼 のように）
+cp data/last_year.example.csv data/last_year.csv      # 任意。列: giver_id,receiver_id
+python3 scripts/assign.py data/members.csv --last-year data/last_year.csv
+# → private/assignments.json（対応表）と private/assignments_check.csv（確認用）
 ```
 
 ### 3. 別サーバーに置く
@@ -87,14 +93,14 @@ python3 scripts/assign.py data/members.example.csv --last-year data/last_year.ex
 | --- | --- |
 | `index.html` | リポジトリの `index.html` |
 | `assets/` | リポジトリの `assets/` |
-| `data/assignments.json` | **`private/assignments.json`**（ダミーではなく本番の対応表） |
+| `data/assignments.json` | **管理表からダウンロードした `assignments.json`**（ダミーではなく本番の対応表） |
 
-CSV・`private/` のほかのファイル・`scripts/` は置きません。
+CSV・`scripts/` などほかのファイルは置きません。
 
 ```sh
 # 例: rsync で配置する場合
 rsync -av index.html assets user@example.com:/var/www/xmas2026/
-rsync -av private/assignments.json user@example.com:/var/www/xmas2026/data/assignments.json
+rsync -av ~/Downloads/assignments.json user@example.com:/var/www/xmas2026/data/assignments.json
 ```
 
 置いたらブラウザで開き、自分のIDで相手が出ること・存在しないIDで「見つかりません」になることを確認してください。
