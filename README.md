@@ -59,9 +59,13 @@ data/last_year.example.csv  予備: 去年の組み合わせ CSV のひな形（
 
 初回だけ、管理表の「拡張機能 → Apps Script」を開き、`scripts/sheet/Code.gs` の中身を貼り付けて保存します。管理表を開き直すとメニューに「🎁 プレゼント交換」が出ます（初回の実行時に Google の承認画面が出るので許可します）。
 
-1. 「🎁 プレゼント交換 → 振り分けを実行」
-2. 「振り分け結果」シートで確認する（黄色い行は時間帯が重ならない組）
+1. 「🎁 プレゼント交換 → 🎰 候補を1つ引く」または「🎰 候補をまとめて引く…」（1回に1〜10個）… ガチャのように何度でも引ける。「候補1」「候補2」…シートに書かれ、「使い方」シートに各候補の要約が出る（黄色い行は時間帯が重ならない組）
+2. 見比べて「🎁 プレゼント交換 → 候補を採用する」で番号を選ぶ … 「振り分け結果」と対応表に反映される
 3. 「🎁 プレゼント交換 → assignments.json をダウンロード」で対応表を保存する
+
+候補を作らずに1回で決めるときは「振り分けを実行」を使います。採用が終わったら「候補を全部消す」で候補シートを片づけられます。
+
+「assignments.json をダウンロード」のボタンを自動操作で押すと保存されないことがあるので、ボタンは自分で押してください。
 
 振り分けのルール:
 
@@ -122,7 +126,7 @@ rsync -av ~/Downloads/assignments.json user@example.com:/var/www/xmas2026/data/a
 
 - `data/assignments.json` は公開ディレクトリに置くので、URL を知っている人は中身（IDと名前の一覧）を直接開けます。URL は LINE グループの中だけで共有してください。`index.html` には検索エンジン避け（`noindex`）を入れてあります。
 - 会が終わったらサーバーの `data/assignments.json` を削除するかダミーに戻してください。
-- LINE などで共有したときのサムネイル（OGP）を出すには、`index.html` の `og:image` を公開URLの絶対パス（例: `https://example.com/xmas2026/assets/images/ogp-central.jpg`）に書き換えてください。
+- 公開先は SFC CNS の `https://web.sfc.keio.ac.jp/~t22445js/XmasPresentExchange2026/`（CNS の `~/public_html/XmasPresentExchange2026/` に置く）。`index.html` の `og:url`・`og:image` はこの URL の絶対パスにしてあるので、公開先を変えるときは書き換える。
 
 ## ローカルで確認する
 

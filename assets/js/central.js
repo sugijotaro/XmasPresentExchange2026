@@ -74,7 +74,7 @@
     ball.appendChild(el("span", "central-result-name", name));
     ball.appendChild(el("span", "central-result-san", "さん"));
     resultBody.appendChild(ball);
-    resultBody.appendChild(el("p", "central-result-foot", "渡すまでは、ないしょだよ🤫"));
+    resultBody.appendChild(el("p", "central-result-foot", "何が欲しいか、LINEで聞いてみよう！💬"));
     result.dataset.state = "won";
   }
 
